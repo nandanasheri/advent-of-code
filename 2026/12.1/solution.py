@@ -33,6 +33,4 @@ def solution():
     print(min_result)
     
     
-
-
 solution()
