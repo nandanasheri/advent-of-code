@@ -12,23 +12,32 @@ def solution ():
                 # print((i,j))
         i += 1
     
-    cols = i
-    rows = len(line)
+    cols = len(line)
+    rows = i
     
     result = 0
-    res = set()
-    
+
+    '''
+      01234
+    0 #.#.#
+    1 .....
+    2 #.#.#
+    3 .....
+    4 #.#.#
+    '''
+    print(rows, cols)
     for x,y in hashes:
-        for i in range(y+1, cols):
-            if (x,i) in hashes:
-                width = i-y
-                if (x+width,y) in hashes and (x+width,i) in hashes:
-                    if ((x,y),(x,i),(x+width,y), (x+width,i)) not in hashes:
+        for i in range(x, rows):
+            for j in range(y+1, cols):
+                if (i,j) in hashes:
+                    dx, dy = i-x, j-y
+                    bottom_left = (x + dy, y-dx)
+                    bottom_right = (i + dy, j-dx)
+                    if bottom_left in hashes and bottom_right in hashes:
+                        # print(f"x!=i coords {(x,y)} {(i,j)} {bottom_left} {bottom_right}")
                         result += 1
-                        res.add(((x,y),(x,i),(x+width,y), (x+width,i)))
     
     print(result)
-    # print(res)
 
 
 
