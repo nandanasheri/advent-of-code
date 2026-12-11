@@ -1,7 +1,6 @@
 import math
 
-def resultDisplay(buttons):
-    result = 0
+def resultDisplay(buttons, result):
     for button in buttons:
         if str.isdigit(button):
             result = result * 10 + int(button)
@@ -28,7 +27,10 @@ def resultDisplay(buttons):
                 result = 0
             else:
                 result = int(res_str[:-1])
-    return result
+    
+    if len(str(result)) <=4 :
+        return result
+    return 0
 
 
 def solution ():
@@ -41,32 +43,26 @@ def solution ():
     for button in line:
         buttons.append(button[1:-1])
     
-    result_nums = set()
-    result = 0
+    visited_set = set()
+    curr_result = [0]
+    visited_set.add(0)
+    next_iter = []
 
-    for b1 in buttons:
-        # print(b1)
-        r1 = resultDisplay([b1])
-        if r1 not in result_nums:
-            result_nums.add(r1)
-            result += r1
-            # print(r1)
+    while curr_result:
         
-        for b2 in buttons:
-            # print([b1,b2])
-            r2 = resultDisplay([b1, b2])
-            if r2 not in result_nums:
-                result_nums.add(r2)
-                result += r2
-                # print(r2)
-            for b3 in buttons:
-                r3 = resultDisplay([b1, b2, b3])
-                if r3 not in result_nums:
-                    result_nums.add(r3)
-                    result += r3
+        for curr in curr_result:
+            for button in buttons:
+                res = resultDisplay([button], curr)
+                print(button, curr, res)
+                if res not in visited_set:
+                    visited_set.add(res)
+                    next_iter.append(res)
+        
+        curr_result = next_iter[:]
+        next_iter.clear()
     
-    print(f"Result Set is {result_nums}")
-    print(f"Result is {result}")
+    # print(f"Result Set is {result_nums}")
+    print(f"Result is {sum(visited_set)}")
                         
 
 
